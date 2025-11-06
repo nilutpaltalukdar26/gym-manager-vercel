@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FitTrack</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>FitTrack</h1>
+    <nav id="nav-auth" class="hidden">
+      <button id="logoutBtn" class="btn btn-ghost">Logout</button>
+    </nav>
+  </header>
+
+  <!-- Auth -->
+  <main id="authView">
+    <section class="card auth-card">
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Login</button>
+        <button class="tab" data-tab="signup">Sign Up</button>
+      </div>
+
+      <div id="login" class="tab-pane active">
+        <form id="loginForm">
+          <label>Email
+            <input type="email" id="loginEmail" required />
+          </label>
+          <label>Password
+            <input type="password" id="loginPassword" required minlength="6" />
+          </label>
+          <button class="btn" type="submit">Login</button>
+        </form>
+      </div>
+
+      <div id="signup" class="tab-pane">
+        <form id="signupForm">
+          <label>Name
+            <input type="text" id="signupName" required />
+          </label>
+          <label>Email
+            <input type="email" id="signupEmail" required />
+          </label>
+          <label>Password
+            <input type="password" id="signupPassword" required minlength="6" />
+          </label>
+          <button class="btn" type="submit">Create Account</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dashboard -->
+  <main id="appView" class="hidden">
+    <section class="grid">
+      <!-- Left: planner -->
+      <div class="card">
+        <h2>Workout Planner</h2>
+        <div class="row">
+          <label>
+            Day
+            <select id="daySelect">
+              <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+              <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+            </select>
+          </label>
+          <label>
+            Exercise
+            <select id="exerciseSelect"></select>
+          </label>
+          <label>
+            Sets
+            <input type="number" id="sets" min="1" value="3" />
+          </label>
+          <label>
+            Reps
+            <input type="number" id="reps" min="1" value="10" />
+          </label>
+          <button id="addWorkoutBtn" class="btn">Add to Day</button>
+        </div>
+        <div class="row">
+          <label>
+            Filter by Body Part
+            <select id="bodyFilter">
+              <option value="all">All</option>
+              <option value="chest">Chest</option>
+              <option value="back">Back</option>
+              <option value="legs">Legs</option>
+              <option value="shoulders">Shoulders</option>
+              <option value="arms">Arms</option>
+              <option value="core">Core</option>
+              <option value="cardio">Cardio</option>
+            </select>
+          </label>
+        </div>
+        <div id="planList" class="list"></div>
+      </div>
+
+      <!-- Right: calculators -->
+      <div class="card">
+        <h2>Calculators</h2>
+        <div class="calc">
+          <h3>BMI</h3>
+          <div class="row">
+            <label>Height (cm)
+              <input type="number" id="bmiHeight" min="80" max="250" />
+            </label>
+            <label>Weight (kg)
+              <input type="number" id="bmiWeight" min="20" max="250" />
+            </label>
+            <button id="bmiCalcBtn" class="btn">Calculate</button>
+          </div>
+          <p id="bmiResult"></p>
+        </div>
+
+        <div class="calc">
+          <h3>Daily Calories</h3>
+          <div class="row">
+            <label>Gender
+              <select id="calGender"><option>Male</option><option>Female</option></select>
+            </label>
+            <label>Age
+              <input type="number" id="calAge" min="10" max="90" />
+            </label>
+            <label>Height (cm)
+              <input type="number" id="calHeight" min="80" max="250" />
+            </label>
+            <label>Weight (kg)
+              <input type="number" id="calWeight" min="20" max="250" />
+            </label>
+            <label>Activity
+              <select id="calActivity">
+                <option value="1.2">Sedentary</option>
+                <option value="1.375">Lightly active</option>
+                <option value="1.55">Moderately active</option>
+                <option value="1.725">Very active</option>
+                <option value="1.9">Extra active</option>
+              </select>
+            </label>
+            <button id="calorieCalcBtn" class="btn">Calculate</button>
+          </div>
+          <p id="calorieResult"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exercise library -->
+    <section class="card">
+      <h2>Exercise Library</h2>
+      <div id="exerciseLibrary" class="lib"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Local data only. Clear browser storage to reset.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
